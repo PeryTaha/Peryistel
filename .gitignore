@@ -1,6 +1,8 @@
 # Binary
 peryistel
 peryistel.exe
+feistel.exe
+*.exe
 
 # Go build cache
 *.test
