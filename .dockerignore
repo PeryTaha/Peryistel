@@ -1,0 +1,14 @@
+# Git
+.git
+.gitignore
+
+# Build artifacts
+*.exe
+peryistel
+
+# IDE
+.vscode
+.idea
+
+# Docs
+README.md

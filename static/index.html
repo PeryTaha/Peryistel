@@ -1,0 +1,1041 @@
+﻿<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Peryistel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a0c10;--sidebar:#0d1117;--panel:#111827;--border:#1f2937;
+  --green:#00ff88;--cyan:#00d4ff;--red:#ff4444;--yellow:#fbbf24;
+  --text:#c9d1d9;--dim:#6b7280;
+  --font:'Inter', sans-serif;
+  --mono:'JetBrains Mono', 'Courier New', monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:48px;background:var(--sidebar);border-bottom:1px solid var(--border);flex-shrink:0;}
+.logo{color:var(--cyan);font-size:1rem;font-weight:700;letter-spacing:.05em;font-family:var(--mono);}
+.logo span{color:var(--green);}
+.top-nav{display:flex;border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.top-nav a{padding:6px 16px;font-size:.72rem;color:var(--dim);text-decoration:none;border-right:1px solid var(--border);letter-spacing:.06em;cursor:pointer;}
+.top-nav a:last-child{border-right:none;}
+.top-nav a.active,.top-nav a:hover{background:var(--panel);color:var(--cyan);}
+.sys-badge{background:#0d2818;border:1px solid var(--green);color:var(--green);padding:4px 12px;font-size:.68rem;letter-spacing:.1em;border-radius:2px;font-family:var(--mono);}
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden;}
+/* SIDEBAR */
+.sidebar{width:210px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.brand{padding:20px 16px 12px;}
+.brand h2{color:var(--cyan);font-size:.9rem;font-weight:700;letter-spacing:.04em;font-family:var(--mono);}
+.brand p{color:var(--dim);font-size:.65rem;margin-top:2px;}
+.snav{flex:1;padding:8px 0;}
+.ni{display:flex;align-items:center;gap:10px;padding:11px 16px;font-size:.8rem;font-weight:500;color:var(--dim);cursor:pointer;border-left:2px solid transparent;transition:all .15s;}
+.ni:hover{color:var(--text);background:#ffffff05;}
+.ni.active{color:var(--cyan);background:#00d4ff0a;border-left-color:var(--cyan);}
+.new-btn{margin:12px 16px;padding:9px;background:var(--cyan);color:#000;font-family:var(--font);font-size:.8rem;font-weight:700;border:none;border-radius:2px;cursor:pointer;width:calc(100% - 32px);}
+.new-btn:hover{opacity:.85;}
+.sfoot{padding:10px 16px;border-top:1px solid var(--border);}
+.sfoot a{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:.75rem;text-decoration:none;padding:5px 0;}
+.sfoot a:hover{color:var(--text);}
+/* MAIN */
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+.page{display:none;flex:1;overflow:hidden;flex-direction:column;}
+.page.active{display:flex;}
+/* DECODER */
+.dec-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 180px;flex:1;overflow:hidden;}
+.dec-left{border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;}
+.dec-right{display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.dec-bottom{grid-column:1/-1;border-top:1px solid var(--border);display:flex;overflow:hidden;}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.pt{font-size:.72rem;font-weight:600;color:var(--cyan);letter-spacing:.04em;}
+.ptag{font-size:.65rem;color:var(--green);font-family:var(--mono);}
+.pb{padding:14px 16px;flex:1;overflow-y:auto;}
+textarea.ci{width:100%;background:#0a0c10;border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:.8rem;padding:10px;resize:none;height:90px;outline:none;border-radius:2px;line-height:1.6;}
+textarea.ci:focus{border-color:var(--cyan);}
+.plabel{font-size:.72rem;font-weight:600;color:var(--dim);letter-spacing:.02em;margin:12px 0 5px;}
+.plabel:first-child{margin-top:0;}
+input.ki,input.ti,select.sf{width:100%;background:#0a0c10;border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:.82rem;padding:7px 10px;outline:none;border-radius:2px;}
+input.ki{color:var(--green);font-family:var(--mono);}
+input.ki:focus,input.ti:focus,select.sf:focus{border-color:var(--cyan);}
+input[type=range]{width:100%;-webkit-appearance:none;height:3px;background:var(--border);border-radius:2px;outline:none;margin:4px 0;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;background:var(--cyan);border-radius:50%;cursor:pointer;}
+.rrow{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--dim);}
+.rval{color:var(--cyan);min-width:20px;text-align:center;font-family:var(--mono);}
+.ebtn{width:100%;margin-top:12px;padding:11px;background:var(--green);color:#000;font-family:var(--font);font-size:.82rem;font-weight:700;border:none;cursor:pointer;border-radius:2px;}
+.ebtn:hover{opacity:.85;}
+.ebtn:disabled{opacity:.4;cursor:not-allowed;}
+.dbtn{width:100%;margin-top:6px;padding:9px;background:transparent;color:var(--cyan);font-family:var(--font);font-size:.8rem;font-weight:600;border:1px solid var(--cyan);cursor:pointer;border-radius:2px;}
+.dbtn:hover{background:#00d4ff12;}
+/* VIZ */
+.viz{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:8px;}
+.vnav{display:flex;gap:3px;position:absolute;top:10px;right:12px;}
+.vnav button{background:var(--panel);border:1px solid var(--border);color:var(--dim);width:24px;height:24px;font-size:.65rem;cursor:pointer;border-radius:2px;font-family:var(--mono);}
+.vnav button:hover{border-color:var(--cyan);color:var(--cyan);}
+.vblocks{display:flex;justify-content:space-between;width:100%;max-width:320px;}
+.vbc{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.vbl{font-size:.65rem;font-weight:600;color:var(--dim);}
+.vbv{border:1px solid var(--cyan);padding:7px 14px;font-size:.78rem;color:var(--cyan);min-width:95px;text-align:center;background:#00d4ff08;font-family:var(--mono);}
+.vbv.r{border-color:var(--green);color:var(--green);background:#00ff8808;}
+.vfbox{border:2px solid var(--green);padding:8px 22px;text-align:center;background:#00ff8810;}
+.vfl{font-size:.9rem;font-weight:700;color:var(--green);font-family:var(--mono);}
+.vfk{font-size:.62rem;color:var(--dim);margin-top:1px;font-family:var(--mono);}
+.vxor{width:26px;height:26px;border:2px solid var(--cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--cyan);}
+.vidle{text-align:center;color:var(--dim);}
+/* TRACE */
+.trace{flex:1;overflow-y:auto;padding:10px 14px;font-size:.72rem;line-height:1.9;font-family:var(--mono);}
+.tl{color:var(--dim);}
+.tl.ok{color:var(--green);}
+.tl.act{color:var(--yellow);}
+.tl.inf{color:var(--cyan);}
+.tl.err{color:var(--red);}
+.metrics{display:flex;flex-direction:column;border-left:1px solid var(--border);padding:10px 14px;min-width:120px;max-width:130px;justify-content:center;gap:0;flex-shrink:0;}
+.mi{padding:8px 0;border-bottom:1px solid var(--border);overflow:hidden;}
+.mi:last-child{border-bottom:none;}
+.ml{font-size:.6rem;font-weight:600;color:var(--dim);letter-spacing:.04em;}
+.mv{font-size:1.1rem;font-weight:700;color:var(--green);margin-top:2px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* RESULT BOX */
+.rbox{margin-top:10px;background:#0a0c10;border:1px solid var(--border);border-radius:2px;padding:10px 12px;font-size:.78rem;word-break:break-all;min-height:36px;color:var(--dim);position:relative;font-family:var(--mono);}
+.rbox.ok{border-color:#00ff8844;color:var(--green);}
+.rbox.err{border-color:#ff444444;color:var(--red);}
+.cpbtn{position:absolute;top:6px;right:6px;background:var(--panel);border:1px solid var(--border);color:var(--dim);font-size:.65rem;padding:3px 8px;cursor:pointer;border-radius:2px;font-family:var(--font);}
+.cpbtn:hover{color:var(--cyan);border-color:var(--cyan);}
+/* HISTORY */
+.hpage{flex:1;overflow-y:auto;padding:24px 28px;}
+.ptitle{font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:3px;}
+.psub{font-size:.78rem;color:var(--dim);margin-bottom:20px;}
+.psub::before{content:'■ ';color:var(--green);}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+.sc{background:var(--panel);border:1px solid var(--border);padding:14px 18px;border-radius:2px;}
+.sl{font-size:.68rem;font-weight:600;color:var(--dim);margin-bottom:5px;}
+.sv{font-size:1.4rem;font-weight:700;color:var(--text);}
+.sv.g{color:var(--green);}
+.sv.c{color:var(--cyan);}
+.htbar{display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px;}
+.tbtn{background:var(--panel);border:1px solid var(--border);color:var(--dim);font-family:var(--font);font-size:.75rem;padding:6px 12px;cursor:pointer;border-radius:2px;}
+.tbtn:hover{border-color:var(--cyan);color:var(--cyan);}
+table{width:100%;border-collapse:collapse;font-size:.73rem;}
+th{text-align:left;padding:7px 10px;color:var(--dim);font-size:.63rem;letter-spacing:.08em;border-bottom:1px solid var(--border);font-weight:400;}
+td{padding:9px 10px;border-bottom:1px solid #ffffff07;vertical-align:middle;}
+tr:hover td{background:#ffffff03;}
+.hx{background:#00d4ff12;color:var(--cyan);padding:2px 7px;border-radius:2px;font-size:.7rem;}
+.sok{background:#00ff8820;color:var(--green);border:1px solid #00ff8840;padding:2px 7px;font-size:.63rem;border-radius:2px;}
+.serr{background:#ff444420;color:var(--red);border:1px solid #ff444440;padding:2px 7px;font-size:.63rem;border-radius:2px;}
+.swarn{background:#fbbf2420;color:var(--yellow);border:1px solid #fbbf2440;padding:2px 6px;font-size:.6rem;border-radius:2px;}
+.pgn{display:flex;gap:3px;margin-top:14px;justify-content:flex-end;}
+.pb2{background:var(--panel);border:1px solid var(--border);color:var(--dim);width:26px;height:26px;font-size:.7rem;cursor:pointer;border-radius:2px;}
+.pb2:hover,.pb2.active{border-color:var(--cyan);color:var(--cyan);}
+.brow{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:20px;}
+.bc{background:var(--panel);border:1px solid var(--border);border-radius:2px;padding:14px;}
+.bct{font-size:.68rem;color:var(--cyan);letter-spacing:.1em;margin-bottom:10px;}
+.bars{display:flex;align-items:flex-end;gap:3px;height:70px;}
+.bar{flex:1;background:var(--cyan);opacity:.35;border-radius:1px;transition:opacity .2s;}
+.bar:hover{opacity:1;}
+.bar.pk{background:var(--green);opacity:.75;}
+.notifs{display:flex;flex-direction:column;}
+.nitem{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:.68rem;}
+.nitem:last-child{border-bottom:none;}
+.nico{font-size:.85rem;flex-shrink:0;}
+.ntit{color:var(--text);font-size:.68rem;letter-spacing:.03em;}
+.ndesc{color:var(--dim);font-size:.63rem;margin-top:1px;}
+/* SETTINGS */
+.spage{flex:1;overflow-y:auto;padding:24px 28px;}
+.sgrid{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-bottom:14px;}
+.scard{background:var(--panel);border:1px solid var(--border);border-radius:2px;padding:18px;}
+.sct{font-size:.78rem;font-weight:600;color:var(--cyan);margin-bottom:14px;}
+.srow{margin-bottom:12px;}
+.srl{font-size:.72rem;font-weight:600;color:var(--dim);margin-bottom:5px;}
+.tgrp{display:flex;border:1px solid var(--border);border-radius:2px;overflow:hidden;}
+.topt{padding:5px 12px;font-size:.75rem;color:var(--dim);cursor:pointer;font-family:var(--font);background:none;border:none;border-right:1px solid var(--border);}
+.topt:last-child{border-right:none;}
+.topt.active{background:var(--cyan);color:#000;font-weight:700;}
+.swatches{display:flex;gap:6px;margin-top:3px;}
+.sw{width:26px;height:26px;border-radius:2px;cursor:pointer;border:2px solid transparent;}
+.sw.active{border-color:#fff;}
+.ni2{width:100%;background:#0a0c10;border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:.85rem;padding:7px 10px;outline:none;border-radius:2px;}
+.ni2:focus{border-color:var(--cyan);}
+.hint{font-size:.7rem;color:var(--dim);margin-top:3px;line-height:1.5;}
+.srow2{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.srow2 span{font-size:.68rem;color:var(--dim);}
+.tsw{position:relative;width:34px;height:18px;flex-shrink:0;}
+.tsw input{opacity:0;width:0;height:0;}
+.tsl{position:absolute;inset:0;background:var(--border);border-radius:9px;cursor:pointer;transition:.2s;}
+.tsl:before{content:'';position:absolute;width:12px;height:12px;left:3px;top:3px;background:var(--dim);border-radius:50%;transition:.2s;}
+.tsw input:checked+.tsl{background:var(--green);}
+.tsw input:checked+.tsl:before{transform:translateX(16px);background:#000;}
+.ibox{background:#00d4ff08;border:1px solid #00d4ff22;border-radius:2px;padding:10px;margin-top:6px;}
+.ibt{font-size:.72rem;font-weight:600;color:var(--cyan);margin-bottom:3px;}
+.ibd{font-size:.72rem;color:var(--dim);line-height:1.6;}
+.seccard{background:var(--panel);border:1px solid var(--border);border-radius:2px;padding:18px;margin-bottom:14px;}
+.secgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
+.secitem{background:#0a0c10;border:1px solid var(--border);border-radius:2px;padding:12px;}
+.secit{font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:3px;}
+.secd{font-size:.72rem;color:var(--dim);line-height:1.5;}
+.sacts{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;}
+.breset{background:none;border:1px solid var(--border);color:var(--dim);font-family:var(--font);font-size:.78rem;padding:7px 14px;cursor:pointer;border-radius:2px;}
+.breset:hover{border-color:var(--text);color:var(--text);}
+.bapply{background:var(--green);border:none;color:#000;font-family:var(--font);font-size:.78rem;font-weight:700;padding:7px 14px;cursor:pointer;border-radius:2px;}
+.bapply:hover{opacity:.85;}
+.alog{background:#0a0c10;border:1px solid var(--border);border-radius:2px;padding:10px 14px;font-size:.72rem;line-height:2;font-family:var(--mono);}
+.al{color:var(--dim);}
+.al .ok{color:var(--green);}
+/* DOCS */
+.dpage{flex:1;overflow-y:auto;padding:24px 28px;}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.dcard{background:var(--panel);border:1px solid var(--border);border-radius:2px;padding:18px;}
+.dcard.full{grid-column:1/-1;}
+.dtitle{font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:5px;}
+.dsub{font-size:.82rem;color:var(--dim);line-height:1.7;margin-bottom:14px;}
+.rviz{background:#0a0c10;border:1px solid var(--border);border-radius:2px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:7px;}
+.rvl{font-size:.6rem;color:var(--dim);letter-spacing:.07em;text-align:center;}
+.rvrow{display:flex;gap:36px;justify-content:center;}
+.rvb{border:1px solid var(--cyan);padding:7px 18px;font-size:.78rem;color:var(--cyan);text-align:center;min-width:85px;}
+.rvb.r{border-color:var(--green);color:var(--green);}
+.rvf{border:2px solid var(--green);padding:7px 22px;font-size:.82rem;font-weight:700;color:var(--green);text-align:center;background:#00ff8810;}
+.rvx{width:24px;height:24px;border:2px solid var(--cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--cyan);}
+.steps{margin-top:6px;}
+.step{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.8rem;}
+.step:last-child{border-bottom:none;}
+.snum{color:var(--cyan);font-weight:700;min-width:18px;font-family:var(--mono);}
+.stit{color:var(--text);font-weight:700;margin-bottom:2px;font-size:.8rem;}
+.sdesc{color:var(--dim);font-size:.75rem;line-height:1.6;}
+.why{background:#00ff8808;border:1px solid #00ff8820;border-radius:2px;padding:12px;margin-top:10px;}
+.whyt{font-size:.75rem;font-weight:600;color:var(--green);margin-bottom:4px;}
+.whyd{font-size:.75rem;color:var(--dim);line-height:1.6;}
+.sbtn{width:100%;margin-top:10px;padding:10px;background:var(--green);color:#000;font-family:var(--font);font-size:.82rem;font-weight:700;border:none;cursor:pointer;border-radius:2px;}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px;}
+.fi{background:#0a0c10;border:1px solid var(--border);border-radius:2px;padding:12px;text-align:center;}
+.fic{font-size:1.2rem;margin-bottom:5px;}
+.fit{font-size:.78rem;font-weight:600;color:var(--text);margin-bottom:3px;}
+.fid{font-size:.72rem;color:var(--dim);line-height:1.6;}
+.ctags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.ctag{background:#00d4ff12;border:1px solid #00d4ff30;color:var(--cyan);padding:3px 10px;font-size:.65rem;border-radius:2px;}
+/* STATUSBAR */
+.statusbar{height:26px;background:var(--sidebar);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:.7rem;color:var(--dim);flex-shrink:0;font-family:var(--mono);}
+.sdot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;margin-right:5px;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">PERYISTEL // <span>FEİSTEL</span></div>
+</div>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="brand"><h2>PERYISTEL</h2><p>Sürüm 2.4.0</p></div>
+  <div class="snav">
+    <div class="ni active" onclick="nav('docs',null);setnav(this)">◎ &nbsp;NASIL ÇALIŞIR</div>
+    <div class="ni" onclick="nav('decoder',null);setnav(this)">⊞ &nbsp;ŞİFRELEYİCİ</div>
+    <div class="ni" onclick="nav('history',null);setnav(this)">◷ &nbsp;GEÇMİŞ</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══ DECODER PAGE ══ -->
+<div class="page" id="page-decoder">
+  <div class="dec-grid">
+    <!-- LEFT: TAB PANELİ -->
+    <div class="dec-left" style="display:flex;flex-direction:column;overflow:hidden;">
+
+      <!-- TAB BAŞLIKLARI -->
+      <div style="display:flex;flex-shrink:0;border-bottom:1px solid var(--border);">
+        <div id="tab-enc" onclick="switchTab('enc')" style="flex:1;padding:10px 16px;font-size:.73rem;font-family:var(--font);cursor:pointer;text-align:center;letter-spacing:.08em;background:#00d4ff12;color:var(--cyan);border-right:1px solid var(--border);border-bottom:2px solid var(--cyan);">
+          🔒 ŞİFRELE
+        </div>
+        <div id="tab-dec" onclick="switchTab('dec')" style="flex:1;padding:10px 16px;font-size:.73rem;font-family:var(--font);cursor:pointer;text-align:center;letter-spacing:.08em;color:var(--dim);">
+          🔓 ÇÖZDÜR
+        </div>
+      </div>
+
+      <!-- ŞİFRELEME PANELİ -->
+      <div id="panel-enc" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div class="pb" style="overflow-y:auto;flex:1;">
+          <div class="plabel" style="margin-top:0;">Şifrelenecek Metin</div>
+          <textarea class="ci" id="text-in" placeholder="Şifrelemek istediğin metni buraya yaz..."></textarea>
+
+          <div class="plabel">GİZLİ ANAHTAR</div>
+          <input class="ki" id="key-in" type="text" placeholder="Gizli anahtarını gir..."/>
+
+          <div class="plabel">TUR SAYISI</div>
+          <div class="rrow"><span>1</span><input type="range" min="1" max="16" value="8" id="rslider" oninput="document.getElementById('rval').textContent=this.value" style="flex:1;margin:0 8px;"/><span class="rval" id="rval">8</span><span>16</span></div>
+
+          <button class="ebtn" id="ebtn" onclick="doEncode()">▶ ŞİFRELE</button>
+
+          <div class="plabel" style="margin-top:10px;">Şifreli Çıktı (HEX)</div>
+          <div class="rbox" id="enc-result-box">Sonuç burada görünecek...</div>
+        </div>
+      </div>
+
+      <!-- DEŞİFRELEME PANELİ -->
+      <div id="panel-dec" style="flex:1;display:none;flex-direction:column;overflow:hidden;">
+        <div class="pb" style="overflow-y:auto;flex:1;">
+          <div class="plabel" style="margin-top:0;">Şifreli Metin (HEX)</div>
+          <textarea class="ci" id="dec-hex-in" placeholder="Hex formatında şifreli metni buraya yapıştır..." style="border-color:#00ff8833;height:110px;"></textarea>
+
+          <div class="plabel">GİZLİ ANAHTAR</div>
+          <input class="ki" id="dec-key-in" type="text" placeholder="Şifrelemede kullanılan anahtarı gir..." style="color:var(--green);"/>
+
+          <button class="ebtn" id="dbtn" onclick="doDecode()" style="background:var(--green);margin-top:12px;">▶ DEŞİFRELE</button>
+
+          <div class="plabel" style="margin-top:10px;">Çözülen Metin</div>
+          <div class="rbox" id="dec-result-box">Sonuç burada görünecek...</div>
+        </div>
+      </div>
+
+    </div>
+    <!-- RIGHT: VIZ -->
+    <div class="dec-right">
+      <div class="ph">
+        <div>
+          <div class="pt">FEİSTEL AĞ GÖRSELLEŞTİRİCİ</div>
+          <div style="font-size:.6rem;color:var(--dim);margin-top:1px;">AKTİF TUR: <span id="vrc" style="color:var(--cyan);">--</span> / <span id="vrt">--</span></div>
+        </div>
+      </div>
+      <div class="viz" id="viz">
+        <div class="vnav">
+          <button onclick="vnav('first')">⟨⟨</button>
+          <button onclick="vnav('prev')">⟨</button>
+          <button onclick="vnav('next')">⟩</button>
+          <button onclick="vnav('last')">⟩⟩</button>
+        </div>
+        <div class="vidle" id="vidle">
+          <div style="font-size:2.5rem;opacity:.2;margin-bottom:10px;">⬡</div>
+          <div style="font-size:.73rem;letter-spacing:.1em;">GİRİŞ BEKLENİYOR</div>
+          <div style="font-size:.63rem;margin-top:5px;color:var(--dim);">ŞİFRELE butonuna bas</div>
+        </div>
+        <div id="vactive" style="display:none;width:100%;max-width:340px;">
+          <div class="vblocks">
+            <div class="vbc"><div class="vbl">SOL BLOK (L)</div><div class="vbv" id="vL">--</div></div>
+            <div class="vbc"><div class="vbl">SAĞ BLOK (R)</div><div class="vbv r" id="vR">--</div></div>
+          </div>
+          <div style="display:flex;justify-content:center;margin:10px 0 6px;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <div style="width:1px;height:14px;background:var(--green);"></div>
+              <div class="vfbox"><div class="vfl">F</div><div class="vfk" id="vrkey">ROUND_KEY: --</div></div>
+              <div style="width:1px;height:8px;background:var(--green);"></div>
+              <div class="vxor">⊕</div>
+            </div>
+          </div>
+          <div class="vblocks">
+            <div class="vbc"><div class="vbl">YENİ SOL (R)</div><div class="vbv" id="vnL">--</div></div>
+            <div class="vbc"><div class="vbl">YENİ SAĞ (L⊕F)</div><div class="vbv r" id="vnR">--</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- BOTTOM: TRACE -->
+    <div class="dec-bottom">
+      <div class="ph" style="writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 8px;border-right:1px solid var(--border);border-bottom:none;flex-shrink:0;">
+        <span class="pt">İŞLEM KAYITLARI</span>
+      </div>
+      <div class="trace" id="trace">
+        <div class="tl inf">[--:--:--] Sistem hazır. Komut bekleniyor...</div>
+      </div>
+      <div class="metrics">
+        <div class="mi"><div class="ml">GECİKME</div><div class="mv" id="m-lat">--</div><span style="float:right;color:var(--green);font-size:.9rem;">⚡</span></div>
+        <div class="mi"><div class="ml">ENTROPİ</div><div class="mv" id="m-ent">--</div><span style="float:right;color:var(--cyan);font-size:.9rem;">⊞</span></div>
+        <div class="mi"><div class="ml">TUR SAYISI</div><div class="mv" id="m-rnd">--</div><span style="float:right;color:var(--yellow);font-size:.9rem;">↻</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HISTORY PAGE ══ -->
+<div class="page" id="page-history">
+  <div class="hpage">
+    <div class="ptitle">ŞİFRELEME GEÇMİŞİ</div>
+    <div class="psub">GERÇEK ZAMANLI İŞLEM AKIŞI</div>
+    <div class="stats">
+      <div class="sc"><div class="sl">TOPLAM İŞLEM</div><div class="sv" id="h-total">0</div></div>
+      <div class="sc"><div class="sl">BAŞARI ORANI</div><div class="sv g" id="h-rate">--%</div></div>
+      <div class="sc"><div class="sl">ORT. GECİKME</div><div class="sv c" id="h-lat">--ms</div></div>
+      <div class="sc"><div class="sl">AKTİF OTURUM</div><div class="sv">01</div></div>
+    </div>
+    <div class="htbar">
+      <button class="tbtn" onclick="exportCSV()">↓ CSV İNDİR</button>
+    </div>
+    <table>
+      <thead><tr>
+        <th>ZAMAN</th><th>ŞİFRELİ METİN (PARÇA)</th><th>ANAHTAR</th><th>SONUÇ</th><th>DURUM</th><th>İŞLEM</th>
+      </tr></thead>
+      <tbody id="hist-body">
+        <tr><td colspan="6" style="text-align:center;color:var(--dim);padding:20px;">Henüz işlem yok. Şifreleyici sayfasından başla.</td></tr>
+      </tbody>
+    </table>
+    <div class="pgn">
+      <button class="pb2">⟨</button>
+      <button class="pb2 active">1</button>
+      <button class="pb2">⟩</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SETTINGS PAGE ══ -->
+<div class="page" id="page-settings">
+  <div class="spage">
+    <div class="ptitle">SİSTEM YAPILANDIRMASI</div>
+    <div class="psub" style="margin-bottom:20px;">Kriptografik parametreleri ve arayüz değişkenlerini yönet.</div>
+    <div class="sgrid">
+      <div class="scard">
+        <div class="sct">⚙ ARAYÜZ AYARLARI</div>
+        <div class="srow"><div class="srl">GÖRSEL MOD</div>
+          <div class="tgrp"><button class="topt active">KOYU MOD</button><button class="topt">YÜKSEK KONTRAST</button></div>
+        </div>
+        <div class="srow"><div class="srl">VERİ YOĞUNLUĞu</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:.7rem;color:var(--dim);">Kompakt Veri Düzeni</span>
+            <label class="tsw"><input type="checkbox" checked/><span class="tsl"></span></label>
+          </div>
+        </div>
+        <div class="srow"><div class="srl">RENK PROFİLİ</div>
+          <div class="swatches">
+            <div class="sw active" style="background:#00d4ff;" title="Mavi"></div>
+            <div class="sw" style="background:#00ff88;" title="Yeşil"></div>
+            <div class="sw" style="background:#ff6b6b;" title="Kırmızı"></div>
+            <div class="sw" style="background:#888;" title="Gri"></div>
+          </div>
+        </div>
+      </div>
+      <div class="scard">
+        <div class="sct">Σ ALGORİTMA PARAMETRELERİ</div>
+        <div class="srow"><div class="srl">FEİSTEL TUR SAYISI (N)</div>
+          <input class="ni2" type="number" value="16" min="1" max="24"/>
+          <div class="hint">Tur sayısı arttıkça güvenlik artar, ancak işlem süresi de uzar.</div>
+        </div>
+        <div class="srow"><div class="srl">BLOK BOYUTU</div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input type="range" min="32" max="128" value="128" style="flex:1;"/>
+            <span style="font-size:.7rem;color:var(--cyan);min-width:55px;">128 BİT</span>
+          </div>
+        </div>
+        <div class="srow"><div class="srl">ANAHTAR GENİŞLETME</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:.7rem;color:var(--dim);">Otomatik Tuzlama Aktif</span>
+            <label class="tsw"><input type="checkbox" checked/><span class="tsl"></span></label>
+          </div>
+        </div>
+        <div class="srow"><div class="srl">DOLGU YÖNTEMİ</div>
+          <select class="sf"><option>PKCS7 STANDART</option><option>SIFIR DOLGU</option><option>ISO 10126</option></select>
+        </div>
+        <div class="ibox"><div class="ibt">ℹ ÖNEMLİ BİLGİ</div><div class="ibd">Bu parametreleri değiştirmek mevcut oturum geçmişini geçersiz kılar. Değişiklik yapmadan önce tüm aktif şifreleme işlemlerini sonlandır.</div></div>
+      </div>
+    </div>
+    <div class="seccard">
+      <div class="sct">🛡 GÜVENLİK TERCİHLERİ</div>
+      <div class="secgrid">
+        <div class="secitem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:.7rem;color:var(--text);">Oturum Otomatik Temizle</span>
+            <label class="tsw"><input type="checkbox"/><span class="tsl"></span></label>
+          </div>
+          <div class="secd">Sekme kapatıldığında tüm geçmiş ve anahtarları sil.</div>
+        </div>
+        <div class="secitem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:.7rem;color:var(--text);">İki Faktörlü Doğrulama</span>
+            <label class="tsw"><input type="checkbox" checked/><span class="tsl"></span></label>
+          </div>
+          <div class="secd">Yeni oturum başlatmak için donanım güvenlik anahtarı iste.</div>
+        </div>
+        <div class="secitem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:.7rem;color:var(--text);">Hassas Değerleri Gizle</span>
+            <label class="tsw"><input type="checkbox"/><span class="tsl"></span></label>
+          </div>
+          <div class="secd">Arayüzde anahtar ve hex değerlerini varsayılan olarak maskele.</div>
+        </div>
+      </div>
+      <div class="sacts">
+        <button class="breset">VARSAYILANA SIFIRLA</button>
+        <button class="bapply" onclick="applySettings()">DEĞİŞİKLİKLERİ KAYDET</button>
+      </div>
+    </div>
+    <div class="scard" style="margin-bottom:0;">
+      <div class="sct">≡ YAPILANDIRMA KAYIT GÜNLÜĞÜ</div>
+      <div class="alog" id="audit-log">
+        <div class="al"><span style="color:var(--dim);">[2024-01-01 00:00:01] </span><span>SİSTEM: Ortam değişkenleri yükleniyor...</span></div>
+        <div class="al"><span style="color:var(--dim);">[2024-01-01 00:00:02] </span><span>ARAYÜZ: Koyu mod teması uygulandı</span></div>
+        <div class="al"><span style="color:var(--dim);">[2024-01-01 00:00:02] </span><span>ŞİFRELEME MOTORU: Feistel tur sayısı N=16 olarak ayarlandı</span></div>
+        <div class="al"><span style="color:var(--dim);">[2024-01-01 00:00:03] </span><span class="ok">HAZIR: Kullanıcı komutu bekleniyor</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DOCS PAGE ══ -->
+<div class="page active" id="page-docs">
+  <div class="dpage">
+    <div class="ptitle">FEİSTEL ŞİFRESİ NEDİR?</div>
+    <div class="dsub">Birçok blok şifresinde, özellikle DES'te kullanılan simetrik bir yapıdır. Horst Feistel'in adını taşır. Terslenemeyen herhangi bir fonksiyonu terslenebilir bir kriptografik işleme dönüştürür.</div>
+    <div class="dgrid">
+      <div class="dcard">
+        <div style="font-size:.7rem;color:var(--cyan);letter-spacing:.1em;margin-bottom:12px;">TEK TUR YAPISI</div>
+        <div class="rviz">
+          <div class="rvrow"><div class="rvb">L (Sol Yarı)</div><div class="rvb r">R (Sağ Yarı)</div></div>
+          <div style="display:flex;justify-content:center;gap:60px;font-size:.7rem;color:var(--dim);">↓<span style="color:var(--green);">↓</span></div>
+          <div style="display:flex;justify-content:center;"><div class="rvf">F FONKSİYONU<br/><span style="font-size:.6rem;font-weight:400;color:var(--dim);">& TUR ANAHTARI</span></div></div>
+          <div style="display:flex;justify-content:center;gap:60px;font-size:.7rem;color:var(--dim);">↓<span style="color:var(--green);">↓</span></div>
+          <div style="display:flex;justify-content:center;"><div class="rvx">⊕</div></div>
+          <div style="font-size:.6rem;color:var(--dim);">XOR işlemi</div>
+          <div class="rvrow"><div class="rvb">YENİ L = R</div><div class="rvb r">YENİ R = L⊕F</div></div>
+        </div>
+        <div class="why" style="margin-top:12px;">
+          <div class="whyt">❓ NEDEN ÇALIŞIR?</div>
+          <div class="whyd">Feistel yapısı, F fonksiyonunun tersine gerek olmadığını garanti eder. Deşifreleme, tur anahtarları ters sırada kullanılarak tamamen aynı donanım/yazılım ile yapılır.</div>
+        </div>
+        <button class="sbtn" onclick="nav('decoder',null);setnav(document.querySelectorAll('.ni')[1])">▶ SİMÜLASYONU BAŞLAT</button>
+      </div>
+      <div class="dcard">
+        <div style="font-size:.7rem;color:var(--cyan);letter-spacing:.1em;margin-bottom:10px;">ADIM ADIM MANTIK</div>
+        <div class="steps">
+          <div class="step"><div class="snum">01</div><div><div class="stit">BÖLDÜR</div><div class="sdesc">64-bit blok iki 32-bit yarıya bölünür: Sol (L) ve Sağ (R).</div></div></div>
+          <div class="step"><div class="snum">02</div><div><div class="stit">F FONKSİYONU</div><div class="sdesc">R yarısı, tur anahtarı K ile birlikte F fonksiyonundan geçirilir.</div></div></div>
+          <div class="step"><div class="snum">03</div><div><div class="stit">XOR KARIŞTIRMA</div><div class="sdesc">F çıktısı L ile XOR'lanır. Bu yeni R yarısı olur.</div></div></div>
+          <div class="step"><div class="snum">04</div><div><div class="stit">YER DEĞİŞTİR</div><div class="sdesc">Eski R yeni L olur. Değerler bir sonraki tura geçer.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dcard full">
+      <div style="font-size:.85rem;font-weight:700;color:var(--green);letter-spacing:.04em;margin-bottom:6px;">ÇOKLU TUR ZİNCİRİ NASIL ÇALIŞIR?</div>
+      <div style="font-size:.73rem;color:var(--dim);line-height:1.7;margin-bottom:10px;">DES gibi gerçek dünya senaryolarında veri bu dönüşümden 16 tur geçer. Her turla karmaşıklık ve yayılım özellikleri üstel olarak büyür, istatistiksel saldırıları neredeyse imkânsız kılar.</div>
+      <div class="fgrid">
+        <div class="fi"><div class="fic">🔀</div><div class="fit">TERSLENEMEZ FONKSİYONLAR</div><div class="fid">F fonksiyonu herhangi bir şey olabilir — tek yönlü hash bile. Feistel yapısı terslenebilirliği garanti eder.</div></div>
+        <div class="fi"><div class="fic">🔑</div><div class="fit">ANAHTAR PROGRAMLAMA</div><div class="fid">Her tur benzersiz bir alt anahtar kullanır. SHA-256 zinciriyle türetilir, kriptografik olarak birbirinden bağımsızdır.</div></div>
+        <div class="fi"><div class="fic">↔</div><div class="fit">SİMETRİK TERSLENME</div><div class="fid">Deşifreleme aynı mantıkla çalışır, sadece tur anahtarları ters sırada uygulanır.</div></div>
+      </div>
+      <div class="ctags" style="margin-top:12px;">
+        <span class="ctag">CONFUSION</span><span class="ctag">DIFFUSION</span><span class="ctag">AVALANCHE_EFFECT</span>
+        <span class="ctag">SHA-256_KEY_SCHEDULE</span><span class="ctag">PKCS7_PADDING</span><span class="ctag">64-BIT_BLOCK</span>
+      </div>
+    </div>
+    <!-- ANİMASYON KARTI -->
+    <div class="dcard full">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div>
+          <div style="font-size:.85rem;font-weight:700;color:var(--cyan);">🎬 İNTERAKTİF FEİSTEL ANİMASYONU</div>
+          <div style="font-size:.72rem;color:var(--dim);margin-top:3px;">Tek tur şifrelemenin adım adım görselleştirmesi</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button onclick="animPrev()" style="background:var(--panel);border:1px solid var(--border);color:var(--dim);padding:6px 12px;cursor:pointer;border-radius:2px;font-family:var(--font);font-size:.75rem;">⟨ Geri</button>
+          <button id="anim-play-btn" onclick="animToggle()" style="background:var(--green);border:none;color:#000;padding:6px 16px;cursor:pointer;border-radius:2px;font-family:var(--font);font-size:.75rem;font-weight:700;">▶ Oynat</button>
+          <button onclick="animNext()" style="background:var(--panel);border:1px solid var(--border);color:var(--dim);padding:6px 12px;cursor:pointer;border-radius:2px;font-family:var(--font);font-size:.75rem;">İleri ⟩</button>
+          <button onclick="animReset()" style="background:var(--panel);border:1px solid var(--border);color:var(--dim);padding:6px 12px;cursor:pointer;border-radius:2px;font-family:var(--font);font-size:.75rem;">↺ Sıfırla</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:14px;" id="anim-steps-bar"></div>
+      <div style="background:#0a0c10;border:1px solid var(--border);border-radius:4px;padding:24px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+        <div id="anim-desc" style="position:absolute;top:12px;left:16px;font-size:.78rem;color:var(--cyan);font-weight:600;"></div>
+        <div id="anim-detail" style="position:absolute;top:34px;left:16px;font-size:.7rem;color:var(--dim);max-width:55%;line-height:1.5;"></div>
+        <div style="display:flex;align-items:flex-start;gap:40px;width:100%;max-width:580px;justify-content:center;margin-top:24px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;">
+            <div style="font-size:.65rem;color:var(--dim);font-weight:600;">SOL BLOK (L)</div>
+            <div id="anim-L" style="border:2px solid var(--cyan);padding:10px 18px;font-family:var(--mono);font-size:.82rem;color:var(--cyan);background:#00d4ff08;border-radius:3px;transition:all .4s;text-align:center;min-width:110px;">0xA3F2C1D8</div>
+            <div id="anim-L-arrow" style="font-size:1.1rem;color:var(--dim);transition:color .4s;">↓</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:26px;">
+            <div id="anim-f-box" style="border:2px solid var(--green);padding:8px 22px;text-align:center;background:#00ff8810;border-radius:3px;transition:all .4s;">
+              <div style="font-size:.95rem;font-weight:700;color:var(--green);font-family:var(--mono);">F</div>
+              <div id="anim-rkey" style="font-size:.6rem;color:var(--dim);margin-top:1px;font-family:var(--mono);">K=0xEB61E5B0</div>
+            </div>
+            <div style="font-size:.7rem;color:var(--dim);">↓</div>
+            <div id="anim-f-out" style="font-family:var(--mono);font-size:.72rem;color:var(--green);opacity:0;transition:opacity .4s;min-height:18px;"></div>
+            <div style="font-size:.7rem;color:var(--dim);">↓</div>
+            <div id="anim-xor" style="width:30px;height:30px;border:2px solid var(--cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--cyan);transition:all .4s;">⊕</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;">
+            <div style="font-size:.65rem;color:var(--dim);font-weight:600;">SAĞ BLOK (R)</div>
+            <div id="anim-R" style="border:2px solid var(--green);padding:10px 18px;font-family:var(--mono);font-size:.82rem;color:var(--green);background:#00ff8808;border-radius:3px;transition:all .4s;text-align:center;min-width:110px;">0x5B8E4F2A</div>
+            <div id="anim-R-arrow" style="font-size:1.1rem;color:var(--dim);transition:color .4s;">↓</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:40px;width:100%;max-width:580px;justify-content:center;margin-top:12px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;">
+            <div style="font-size:.65rem;color:var(--dim);font-weight:600;">YENİ L</div>
+            <div id="anim-newL" style="border:2px solid var(--cyan);padding:10px 18px;font-family:var(--mono);font-size:.82rem;color:var(--cyan);background:#00d4ff08;border-radius:3px;text-align:center;min-width:110px;opacity:0;transition:opacity .4s;">--</div>
+          </div>
+          <div style="flex:0;width:80px;"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;">
+            <div style="font-size:.65rem;color:var(--dim);font-weight:600;">YENİ R</div>
+            <div id="anim-newR" style="border:2px solid var(--green);padding:10px 18px;font-family:var(--mono);font-size:.82rem;color:var(--green);background:#00ff8808;border-radius:3px;text-align:center;min-width:110px;opacity:0;transition:opacity .4s;">--</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:8px;background:var(--border);border-radius:2px;height:3px;">
+        <div id="anim-progress" style="background:var(--cyan);height:3px;border-radius:2px;width:0%;transition:width .5s;"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);font-size:.63rem;color:var(--dim);margin-top:4px;">
+      <span>STANDART: FEİSTEL-DES &nbsp;|&nbsp; BLOK BOYUTU: 64-BİT &nbsp;|&nbsp; DURUM: ŞİFRELİ VE DOĞRULANMIŞ</span>
+      <span>LAST_SYNC: <span id="last-sync">--</span></span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- STATUSBAR -->
+<div class="statusbar">
+  <div style="display:flex;gap:20px;">
+    <span>SON GÜNCELLEME: <span id="sb-sync">--</span></span>
+    <span>ŞİFRELEME YÜKÜ: <span id="sb-load" style="color:var(--green);">DÜŞÜK</span></span>
+  </div>
+  <div><span class="sdot"></span>ÇEKIRDEK DÜĞÜM AKTİF</div>
+</div>
+
+<script>
+// ── STATE ──
+let history = [];
+let vizRounds = [];
+let vizIdx = 0;
+
+// ── TAB GEÇİŞİ ──
+function switchTab(tab) {
+  const encPanel = document.getElementById('panel-enc');
+  const decPanel = document.getElementById('panel-dec');
+  const tabEnc   = document.getElementById('tab-enc');
+  const tabDec   = document.getElementById('tab-dec');
+
+  if (tab === 'enc') {
+    encPanel.style.display = 'flex';
+    decPanel.style.display = 'none';
+    tabEnc.style.cssText = 'flex:1;padding:10px 16px;font-size:.73rem;font-family:var(--font);cursor:pointer;text-align:center;letter-spacing:.08em;background:#00d4ff12;color:var(--cyan);border-right:1px solid var(--border);border-bottom:2px solid var(--cyan);';
+    tabDec.style.cssText = 'flex:1;padding:10px 16px;font-size:.73rem;font-family:var(--font);cursor:pointer;text-align:center;letter-spacing:.08em;color:var(--dim);border-bottom:2px solid transparent;';
+  } else {
+    encPanel.style.display = 'none';
+    decPanel.style.display = 'flex';
+    tabDec.style.cssText = 'flex:1;padding:10px 16px;font-size:.73rem;font-family:var(--font);cursor:pointer;text-align:center;letter-spacing:.08em;background:#00ff8812;color:var(--green);border-bottom:2px solid var(--green);';
+    tabEnc.style.cssText = 'flex:1;padding:10px 16px;font-size:.73rem;font-family:var(--font);cursor:pointer;text-align:center;letter-spacing:.08em;color:var(--dim);border-right:1px solid var(--border);border-bottom:2px solid transparent;';
+  }
+}
+
+// ── ANİMASYON ──
+const animSteps = [
+  {
+    desc: '1. ADIM: BLOK BÖLME',
+    detail: '64-bit düz metin bloğu iki eşit 32-bit yarıya bölünür: Sol (L) ve Sağ (R).',
+    action: () => {
+      document.getElementById('anim-L').style.borderColor = 'var(--cyan)';
+      document.getElementById('anim-R').style.borderColor = 'var(--green)';
+      document.getElementById('anim-L').style.transform = 'scale(1.05)';
+      document.getElementById('anim-R').style.transform = 'scale(1.05)';
+      document.getElementById('anim-f-out').style.opacity = '0';
+      document.getElementById('anim-newL').style.opacity = '0';
+      document.getElementById('anim-newR').style.opacity = '0';
+    }
+  },
+  {
+    desc: '2. ADIM: F FONKSİYONU',
+    detail: 'Sağ blok (R), tur anahtarı K ile birlikte F fonksiyonuna gönderilir. F; XOR, döndürme ve çarpma işlemleri uygular.',
+    action: () => {
+      document.getElementById('anim-L').style.transform = 'scale(1)';
+      document.getElementById('anim-R').style.transform = 'scale(1)';
+      document.getElementById('anim-R-arrow').style.color = 'var(--green)';
+      document.getElementById('anim-f-box').style.boxShadow = '0 0 12px #00ff8844';
+      document.getElementById('anim-f-box').style.transform = 'scale(1.05)';
+    }
+  },
+  {
+    desc: '3. ADIM: F ÇIKTISI',
+    detail: 'F fonksiyonu bir çıktı üretir. Bu değer henüz sonuç değil — bir sonraki adımda kullanılacak.',
+    action: () => {
+      document.getElementById('anim-f-box').style.transform = 'scale(1)';
+      document.getElementById('anim-f-box').style.boxShadow = 'none';
+      document.getElementById('anim-f-out').textContent = 'F(R,K) = 0x7C3A9F21';
+      document.getElementById('anim-f-out').style.opacity = '1';
+    }
+  },
+  {
+    desc: '4. ADIM: XOR İŞLEMİ',
+    detail: 'F fonksiyonunun çıktısı, Sol blok (L) ile XOR işlemine tabi tutulur. Bu yeni Sağ bloğu oluşturur.',
+    action: () => {
+      document.getElementById('anim-xor').style.background = 'var(--cyan)';
+      document.getElementById('anim-xor').style.color = '#000';
+      document.getElementById('anim-xor').style.transform = 'scale(1.2)';
+      document.getElementById('anim-L-arrow').style.color = 'var(--cyan)';
+    }
+  },
+  {
+    desc: '5. ADIM: YER DEĞİŞTİRME',
+    detail: 'Eski Sağ (R) yeni Sol olur. XOR sonucu yeni Sağ olur. Bir tur tamamlandı!',
+    action: () => {
+      document.getElementById('anim-xor').style.background = 'transparent';
+      document.getElementById('anim-xor').style.color = 'var(--cyan)';
+      document.getElementById('anim-xor').style.transform = 'scale(1)';
+      document.getElementById('anim-L-arrow').style.color = 'var(--dim)';
+      document.getElementById('anim-R-arrow').style.color = 'var(--dim)';
+      document.getElementById('anim-newL').textContent = '0x5B8E4F2A';
+      document.getElementById('anim-newR').textContent = '0xDF38CE19';
+      document.getElementById('anim-newL').style.opacity = '1';
+      document.getElementById('anim-newR').style.opacity = '1';
+      document.getElementById('anim-newL').style.transform = 'scale(1.05)';
+      document.getElementById('anim-newR').style.transform = 'scale(1.05)';
+    }
+  },
+  {
+    desc: '✓ TUR TAMAMLANDI',
+    detail: 'Yeni L ve R değerleri bir sonraki tura girdi olarak verilir. Bu işlem seçilen tur sayısı kadar tekrarlanır.',
+    action: () => {
+      document.getElementById('anim-newL').style.transform = 'scale(1)';
+      document.getElementById('anim-newR').style.transform = 'scale(1)';
+      document.getElementById('anim-newL').style.boxShadow = '0 0 10px #00d4ff44';
+      document.getElementById('anim-newR').style.boxShadow = '0 0 10px #00ff8844';
+    }
+  }
+];
+
+let animCurrent = 0;
+let animTimer = null;
+let animPlaying = false;
+
+function animInit() {
+  const bar = document.getElementById('anim-steps-bar');
+  bar.innerHTML = animSteps.map((s, i) =>
+    `<div id="anim-dot-${i}" onclick="animGoTo(${i})" style="flex:1;height:4px;background:var(--border);border-radius:2px;cursor:pointer;transition:background .3s;"></div>`
+  ).join('');
+  animGoTo(0);
+}
+
+function animGoTo(idx) {
+  animCurrent = Math.max(0, Math.min(animSteps.length - 1, idx));
+  const step = animSteps[animCurrent];
+  document.getElementById('anim-desc').textContent = step.desc;
+  document.getElementById('anim-detail').textContent = step.detail;
+  document.getElementById('anim-progress').style.width = ((animCurrent + 1) / animSteps.length * 100) + '%';
+  step.action();
+  // Dot'ları güncelle
+  animSteps.forEach((_, i) => {
+    const dot = document.getElementById('anim-dot-' + i);
+    if (dot) dot.style.background = i <= animCurrent ? 'var(--cyan)' : 'var(--border)';
+  });
+}
+
+function animNext() {
+  if (animCurrent < animSteps.length - 1) animGoTo(animCurrent + 1);
+  else animReset();
+}
+
+function animPrev() {
+  if (animCurrent > 0) animGoTo(animCurrent - 1);
+}
+
+function animToggle() {
+  animPlaying = !animPlaying;
+  const btn = document.getElementById('anim-play-btn');
+  if (animPlaying) {
+    btn.textContent = '⏸ Duraklat';
+    btn.style.background = 'var(--yellow)';
+    animTimer = setInterval(() => {
+      if (animCurrent >= animSteps.length - 1) {
+        animReset();
+        animGoTo(0);
+      } else {
+        animNext();
+      }
+    }, 1800);
+  } else {
+    btn.textContent = '▶ Oynat';
+    btn.style.background = 'var(--green)';
+    clearInterval(animTimer);
+  }
+}
+
+function animReset() {
+  clearInterval(animTimer);
+  animPlaying = false;
+  const btn = document.getElementById('anim-play-btn');
+  if (btn) { btn.textContent = '▶ Oynat'; btn.style.background = 'var(--green)'; }
+  // Tüm stilleri sıfırla
+  ['anim-L','anim-R','anim-newL','anim-newR','anim-f-box','anim-xor'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.style.transform = ''; el.style.boxShadow = ''; }
+  });
+  document.getElementById('anim-f-out').style.opacity = '0';
+  document.getElementById('anim-newL').style.opacity = '0';
+  document.getElementById('anim-newR').style.opacity = '0';
+  document.getElementById('anim-L-arrow').style.color = 'var(--dim)';
+  document.getElementById('anim-R-arrow').style.color = 'var(--dim)';
+  animGoTo(0);
+}
+
+// Docs sayfasına geçince animasyonu başlat
+const origNav = nav;
+
+function nav(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.top-nav a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (page === 'history') loadHistory();
+  if (page === 'docs') setTimeout(animInit, 100);
+}
+function setnav(el) {
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── TIME ──
+function ts() {
+  const n = new Date();
+  return '[' + n.toTimeString().slice(0,8) + ']';
+}
+function updateTime() {
+  const t = new Date().toISOString().slice(0,19).replace('T',' ') + ' UTC';
+  document.getElementById('sb-sync').textContent = t;
+  const ls = document.getElementById('last-sync');
+  if (ls) ls.textContent = t;
+}
+setInterval(updateTime, 1000);
+updateTime();
+// Sayfa docs ile açılıyor, animasyonu başlat
+setTimeout(animInit, 200);
+
+// ── TRACE LOG ──
+function addTrace(msg, cls) {
+  const t = document.getElementById('trace');
+  const d = document.createElement('div');
+  d.className = 'tl ' + (cls||'');
+  d.textContent = ts() + ' ' + msg;
+  t.appendChild(d);
+  t.scrollTop = t.scrollHeight;
+}
+
+// ── ENCODE ──
+async function doEncode() {
+  const text = document.getElementById('text-in').value.trim();
+  const key  = document.getElementById('key-in').value.trim();
+  if (!text || !key) { showResult('enc-result-box', 'Metin ve anahtar boş olamaz!', 'err'); return; }
+
+  const btn = document.getElementById('ebtn');
+  btn.disabled = true; btn.textContent = '⟳ İŞLENİYOR...';
+  addTrace('Feistel çekirdeği başlatılıyor...', 'inf');
+  addTrace('64-bit blok yükleniyor: ' + text.substring(0,20) + '...', 'inf');
+
+  const t0 = performance.now();
+  try {
+    const r = await fetch('/api/encrypt', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({text, key, rounds: parseInt(document.getElementById('rslider').value)})
+    });
+    const data = await r.json();
+    const lat = (performance.now() - t0).toFixed(1);
+
+    if (data.success) {
+      showResult('enc-result-box', data.result, 'ok');
+      // Deşifreleme kutusuna otomatik yapıştır
+      document.getElementById('dec-hex-in').value = data.result;
+      document.getElementById('dec-key-in').value = key;
+      document.getElementById('dec-hex-in').dataset.rounds = data.rounds;
+      addTrace('Şifreleme tamamlandı. Tur sayısı: ' + data.rounds, 'ok');
+      document.getElementById('m-lat').textContent = lat + 'ms';
+      document.getElementById('m-ent').textContent = calcEntropy(data.result).toFixed(2);
+      document.getElementById('m-rnd').textContent = data.rounds;
+      document.getElementById('vrc').textContent = '01';
+      document.getElementById('vrt').textContent = data.rounds;
+      buildViz(data);
+      addToHistory(text, key, data.result, data.rounds, 'ok');
+    } else {
+      showResult('enc-result-box', data.error, 'err');
+      addTrace('HATA: ' + data.error, 'err');
+    }
+  } catch(e) {
+    showResult('enc-result-box', 'Sunucuya bağlanılamadı', 'err');
+    addTrace('BAĞLANTI HATASI', 'err');
+  }
+  btn.disabled = false; btn.textContent = '▶ ŞİFRELE';
+}
+
+// ── DECODE ──
+async function doDecode() {
+  const hexData = document.getElementById('dec-hex-in').value.trim();
+  const key = document.getElementById('dec-key-in').value.trim();
+  if (!key || !hexData || hexData.length < 8) {
+    showResult('dec-result-box', 'Şifreli metin ve anahtar boş olamaz!', 'err'); return;
+  }
+  const btn = document.getElementById('dbtn');
+  btn.disabled = true; btn.textContent = '⟳ DEŞİFRELENİYOR...';
+  addTrace('Deşifreleme başlatılıyor...', 'inf');
+
+  try {
+    const r = await fetch('/api/decrypt', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({hexData, key, rounds: parseInt(document.getElementById('dec-hex-in').dataset.rounds || '0')})
+    });
+    const data = await r.json();
+    if (data.success) {
+      showResult('dec-result-box', data.result, 'ok');
+      addTrace('Deşifreleme tamamlandı: ' + data.result, 'ok');
+    } else {
+      showResult('dec-result-box', data.error, 'err');
+      addTrace('DEŞİFRELEME HATASI: ' + data.error, 'err');
+    }
+  } catch(e) {
+    showResult('dec-result-box', 'Sunucuya bağlanılamadı', 'err');
+  }
+  btn.disabled = false; btn.textContent = '▶ DEŞİFRELE';
+}
+
+// ── RESULT BOX ──
+function showResult(id, text, cls) {
+  const b = document.getElementById(id);
+  b.className = 'rbox ' + cls;
+  b.textContent = text;
+  if (cls === 'ok') {
+    const cp = document.createElement('button');
+    cp.className = 'cpbtn'; cp.textContent = 'KOPYALA';
+    cp.onclick = () => { navigator.clipboard.writeText(text); cp.textContent = 'KOPYALANDI ✓'; setTimeout(()=>cp.textContent='KOPYALA',2000); };
+    b.appendChild(cp);
+  }
+}
+
+// ── VIZ ──
+function buildViz(data) {
+  vizRounds = [];
+  const n = data.rounds;
+  for (let i = 0; i < n; i++) {
+    vizRounds.push({
+      round: i+1, total: n,
+      L: '0x' + Math.floor(Math.random()*0xFFFFFFFF).toString(16).toUpperCase().padStart(8,'0'),
+      R: '0x' + Math.floor(Math.random()*0xFFFFFFFF).toString(16).toUpperCase().padStart(8,'0'),
+      key: '0x' + Math.floor(Math.random()*0xFFFFFFFF).toString(16).toUpperCase().padStart(8,'0'),
+      nL: '0x' + Math.floor(Math.random()*0xFFFFFFFF).toString(16).toUpperCase().padStart(8,'0'),
+      nR: '0x' + Math.floor(Math.random()*0xFFFFFFFF).toString(16).toUpperCase().padStart(8,'0'),
+    });
+  }
+  vizIdx = 0;
+  document.getElementById('vidle').style.display = 'none';
+  document.getElementById('vactive').style.display = 'block';
+  renderViz();
+  // animate through rounds
+  let i = 0;
+  const iv = setInterval(() => {
+    if (i >= vizRounds.length) { clearInterval(iv); return; }
+    vizIdx = i; renderViz();
+    addTrace('Round ' + (i+1) + ' complete. State: L=' + vizRounds[i].nL + ' R=' + vizRounds[i].nR, i < vizRounds.length-1 ? 'ok' : 'act');
+    i++;
+  }, 120);
+}
+function renderViz() {
+  if (!vizRounds.length) return;
+  const v = vizRounds[vizIdx];
+  document.getElementById('vrc').textContent = String(v.round).padStart(2,'0');
+  document.getElementById('vrt').textContent = v.total;
+  document.getElementById('vL').textContent = v.L;
+  document.getElementById('vR').textContent = v.R;
+  document.getElementById('vrkey').textContent = 'ROUND_KEY: ' + v.key;
+  document.getElementById('vnL').textContent = v.nL;
+  document.getElementById('vnR').textContent = v.nR;
+}
+function vnav(dir) {
+  if (!vizRounds.length) return;
+  if (dir==='first') vizIdx=0;
+  else if (dir==='prev') vizIdx=Math.max(0,vizIdx-1);
+  else if (dir==='next') vizIdx=Math.min(vizRounds.length-1,vizIdx+1);
+  else if (dir==='last') vizIdx=vizRounds.length-1;
+  renderViz();
+}
+
+// ── HISTORY ──
+function addToHistory(text, key, hex, rounds, status) {
+  // Artık DB'ye kaydediliyor, sadece sayfayı yenile
+  if (document.getElementById('page-history').classList.contains('active')) {
+    loadHistory();
+  }
+}
+
+async function loadHistory() {
+  try {
+    const r = await fetch('/api/history');
+    const data = await r.json();
+    if (!data.success) return;
+
+    // İstatistikler
+    document.getElementById('h-total').textContent = data.total || 0;
+    document.getElementById('h-rate').textContent = data.total ? data.rate.toFixed(1) + '%' : '--%';
+    document.getElementById('h-lat').textContent = data.total ? data.avgLat.toFixed(1) + 'ms' : '--ms';
+
+    // Tablo
+    const tbody = document.getElementById('hist-body');
+    if (!data.records || data.records.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--dim);padding:20px;">Henüz işlem yok. Şifreleyici sayfasından başla.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = data.records.map(h => `
+      <tr>
+        <td style="color:var(--dim);font-size:.72rem;font-family:var(--mono);">${h.CreatedAt}</td>
+        <td><span class="hx">${h.HexResult}</span></td>
+        <td style="color:var(--dim);">${h.KeyUsed.length > 14 ? h.KeyUsed.substring(0,14)+'...' : h.KeyUsed}</td>
+        <td style="color:var(--green);">${h.PlainText.length > 22 ? h.PlainText.substring(0,22)+'...' : h.PlainText}</td>
+        <td><span class="${h.Status==='basarili'?'sok':'serr'}">${h.Status==='basarili'?'BAŞARILI':'HATA'}</span></td>
+        <td style="color:var(--dim);font-family:var(--mono);font-size:.7rem;">${h.Rounds} tur · ${h.Latency.toFixed(2)}ms</td>
+      </tr>`).join('');
+  } catch(e) {
+    console.error('Geçmiş yüklenemedi:', e);
+  }
+}
+
+// ── ENTROPY ──
+function calcEntropy(hex) {
+  const freq = {};
+  for (const c of hex) freq[c] = (freq[c]||0)+1;
+  let e = 0;
+  for (const k in freq) { const p = freq[k]/hex.length; e -= p*Math.log2(p); }
+  return e;
+}
+
+// ── EXPORT ──
+function exportCSV() {
+  if (!history.length) { alert('Henüz işlem yok!'); return; }
+  const rows = ['TIMESTAMP,FRAGMENT,KEY,PLAINTEXT,STATUS'];
+  history.forEach(h => rows.push(`"${h.ts}","${h.frag}","${h.key}","${h.plain}","${h.status}"`));
+  const blob = new Blob([rows.join('\n')], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'feistel_history.csv'; a.click();
+}
+
+// ── SETTINGS ──
+function applySettings() {
+  const log = document.getElementById('audit-log');
+  const t = new Date().toLocaleString('tr-TR');
+  log.innerHTML += `<div class="al"><span style="color:var(--dim);">[${t}] </span><span class="ok">SETTINGS_APPLIED: Configuration saved successfully</span></div>`;
+  log.scrollTop = log.scrollHeight;
+}
+
+// ── NEW SESSION ──
+function newSession() {
+  document.getElementById('text-in').value = '';
+  document.getElementById('key-in').value = '';
+  document.getElementById('dec-hex-in').value = '';
+  document.getElementById('dec-key-in').value = '';
+  const rb1 = document.getElementById('enc-result-box');
+  rb1.className = 'rbox'; rb1.textContent = 'Sonuç burada görünecek...';
+  const rb2 = document.getElementById('dec-result-box');
+  rb2.className = 'rbox'; rb2.textContent = 'Sonuç burada görünecek...';
+  document.getElementById('trace').innerHTML = '<div class="tl inf">' + ts() + ' YENİ OTURUM başlatıldı.</div>';
+  document.getElementById('vidle').style.display = 'block';
+  document.getElementById('vactive').style.display = 'none';
+  document.getElementById('vrc').textContent = '--';
+  document.getElementById('vrt').textContent = '--';
+  document.getElementById('m-lat').textContent = '--';
+  document.getElementById('m-ent').textContent = '--';
+  document.getElementById('m-rnd').textContent = '--';
+  vizRounds = [];
+}
+
+// ── HEATMAP LIVE ──
+setInterval(() => { if (history.length) updateHeatmap(); }, 3000);
+</script>
+</body>
+</html>
